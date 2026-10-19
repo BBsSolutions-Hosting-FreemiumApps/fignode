@@ -2,7 +2,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Separator } from "@/components/ui/separator"
 import { ProductMark } from "@/components/product-mark"
 
-export function DashboardNav() {
+type DashboardNavProps = {
+  onLogOut: () => void
+}
+
+export function DashboardNav({ onLogOut }: DashboardNavProps) {
   return (
     <header className="flex h-[72px] w-full shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-12">
       <div className="flex min-w-0 items-center gap-3">
@@ -24,12 +28,13 @@ export function DashboardNav() {
           </span>
         </div>
         <Separator orientation="vertical" className="h-6" />
-        <a
-          href="#"
+        <button
+          type="button"
+          onClick={onLogOut}
           className="whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           Log Out
-        </a>
+        </button>
       </div>
     </header>
   )

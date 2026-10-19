@@ -5,16 +5,27 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { Spinner } from "@/components/ui/spinner"
 import { ProductMark } from "@/components/product-mark"
 
-export function SignInForm() {
+type SignInFormProps = {
+  onSignIn: () => void
+  isSigningIn: boolean
+}
+
+export function SignInForm({ onSignIn, isSigningIn }: SignInFormProps) {
   const [showPassword, setShowPassword] = useState(false)
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
   return (
     <div className="w-full max-w-[400px] rounded-xl border border-border bg-card p-8 shadow-sm">
       <form
         className="flex flex-col gap-8"
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={(event) => {
+          event.preventDefault()
+          if (!isSigningIn) onSignIn()
+        }}
       >
         <div className="flex flex-col items-center gap-6">
           <ProductMark className="size-10" />
@@ -37,6 +48,9 @@ export function SignInForm() {
               autoComplete="email"
               placeholder="name@company.com"
               className="h-11 rounded-[10px]"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              disabled={isSigningIn}
               required
             />
           </Field>
@@ -48,6 +62,9 @@ export function SignInForm() {
                 type={showPassword ? "text" : "password"}
                 autoComplete="current-password"
                 className="h-11 rounded-[10px] pr-10"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                disabled={isSigningIn}
                 required
               />
               <button
@@ -69,8 +86,19 @@ export function SignInForm() {
         </FieldGroup>
 
         <div className="flex flex-col items-center gap-6">
-          <Button type="submit" className="h-11 w-full rounded-[10px]">
-            Sign In
+          <Button
+            type="submit"
+            className="h-11 w-full rounded-[10px]"
+            disabled={isSigningIn}
+          >
+            {isSigningIn ? (
+              <>
+                <Spinner data-icon="inline-start" />
+                Signing in...
+              </>
+            ) : (
+              "Sign In"
+            )}
           </Button>
           <a
             href="#"
